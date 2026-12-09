@@ -65,7 +65,7 @@
         </div>
 
         <div id="btn-group" class="btn-group" style="display: none;">
-            <a id="btn-ios" class="btn btn-ios" href="#" target="_blank">
+            <a id="btn-ios" class="btn btn-ios" href="#" target="_blank" rel="noopener">
                 📱 Открыть в Яндекс.Почте (iPhone)
             </a>
             <a id="btn-android" class="btn btn-android" href="#">
@@ -105,18 +105,16 @@
 
             const enc = encodeURIComponent;
 
-            // 1. Собираем обычную mailto-ссылку
-            const mailtoLink = 'mailto:' + enc(to) +
-                               '?subject=' + enc(subject) +
-                               '&body=' + enc(body);
+            // Прямой URL веб-версии Яндекс.Почты в браузере.
+            // Параметры to, subject и body передаются напрямую (без вложенного mailto:),
+            // поэтому тело письма отображается нормальным текстом, а не %D0%9E...
+            const yandexComposeUrl = 'https://mail.yandex.ru/compose' +
+                                     '?to=' + enc(to) +
+                                     '&subject=' + enc(subject) +
+                                     '&body=' + enc(body);
 
-            // 2. Упаковываем её в параметр mailto для веб-версии Яндекс.Почты.
-            //    Именно этот формат корректно распаковывает вложенную mailto-ссылку
-            //    и заполняет все поля — включая iPhone 14 Pro Max в Safari.
-            const yandexComposeUrl = 'https://mail.yandex.ru/compose?mailto=' + enc(mailtoLink);
-
-            // 3. Android: пытаемся открыть приложение Яндекс.Почты через intent.
-            //    Если приложение не установлено — открывается веб-версия (browser_fallback_url).
+            // Android: сначала пытаемся открыть приложение Яндекс.Почты через intent.
+            // Если приложение не установлено — откроется веб-версия (browser_fallback_url).
             const androidUrl = 'intent://compose?to=' + enc(to) +
                                '&subject=' + enc(subject) +
                                '&body=' + enc(body) +
@@ -126,7 +124,9 @@
             const btnIos = document.getElementById('btn-ios');
             const btnAndroid = document.getElementById('btn-android');
 
-            // iPhone: принудительный переход через location.href (Safari надёжнее)
+            // iPhone: всегда открываем веб-версию Яндекс.Почты в Safari.
+            // Используем и href, и явный переход через location.href —
+            // так надёжнее срабатывает на iOS 18.
             btnIos.href = yandexComposeUrl;
             btnIos.addEventListener('click', function(e) {
                 e.preventDefault();
