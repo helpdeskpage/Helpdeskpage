@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заявка в Service Desk</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            padding: 32px 24px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+        }
+        .icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-size: 1.5rem;
+            color: #1f2937;
+            margin: 0 0 8px 0;
+            font-weight: 600;
+        }
+        .device-info {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 16px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .device-info p {
+            margin: 4px 0;
+            font-size: 0.95rem;
+            color: #4b5563;
+        }
+        .device-info strong {
+            color: #111827;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background-color: #7c6df2;
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s;
+            box-sizing: border-box;
+        }
+        .btn:active {
+            background-color: #6b5ce0;
+        }
+        .hint {
+            font-size: 0.85rem;
+            color: #9ca3af;
+            margin-top: 20px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">🛠️</div>
+        <h1>Заявка в Service Desk</h1>
+
+        <div class="device-info">
+            <p><strong>Оборудование:</strong> <span id="out-name">—</span></p>
+            <p><strong>S/N:</strong> <span id="out-serial">—</span></p>
+            <p><strong>IP:</strong> <span id="out-ip">—</span></p>
+        </div>
+
+        <a id="mail-btn" class="btn" href="#">Открыть почту и отправить</a>
+        <p class="hint">Откроется приложение Яндекс.Почты или веб-версия, если приложение не установлено.</p>
+    </div>
+
+    <script>
+        (function() {
+            // 1. Читаем параметры из адресной строки
+            const params = new URLSearchParams(window.location.search);
+            const name = params.get('name') || 'Неизвестно';
+            const serial = params.get('serial') || '';
+            const ip = params.get('ip') || '';
+
+            // 2. Подставляем их в карточку на экране
+            document.getElementById('out-name').textContent = name;
+            document.getElementById('out-serial').textContent = serial || '—';
+            document.getElementById('out-ip').textContent = ip || '—';
+
+            // 3. Константы письма
+            const to = 'it@helpdesk.ru';
+            const subject = 'Заявка';
+            const body = `Оборудование: ${name}\nS/N: ${serial}\nIP: ${ip}\nВ чем проблема: `;
+
+            // 4. Определяем платформу и формируем правильную ссылку
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            let finalUrl;
+
+            if (isIOS) {
+                // Для iOS пробуем нативную схему Яндекс.Почты.
+                // Если приложение не установлено — Safari может показать ошибку,
+                // но кнопка всё равно останется кликабельной.
+                finalUrl = `yandexmail://compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            } else {
+                // Для Android используем схему, которая обычно открывает Яндекс.Почту
+                finalUrl = `ymail://mail/any/compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            }
+
+            // 5. Назначаем ссылку кнопке
+            document.getElementById('mail-btn').href = finalUrl;
+        })();
+    </script>
+</body>
+</html>
