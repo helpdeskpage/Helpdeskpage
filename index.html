@@ -5,112 +5,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Заявка в Service Desk</title>
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: #f4f6f9;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; margin: 0; padding: 20px;
         }
         .card {
-            background: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-            padding: 32px 24px;
-            max-width: 420px;
-            width: 100%;
+            background: #fff; border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            padding: 32px 24px; max-width: 420px; width: 100%;
             text-align: center;
         }
-        .icon {
-            font-size: 48px;
-            margin-bottom: 12px;
-        }
-        h1 {
-            font-size: 1.5rem;
-            color: #1f2937;
-            margin: 0 0 8px 0;
-            font-weight: 600;
-        }
-        .subtitle {
-            color: #6b7280;
-            font-size: 0.95rem;
-            margin: 0 0 16px 0;
-        }
+        .icon { font-size: 48px; margin-bottom: 12px; }
+        h1 { font-size: 1.5rem; color: #1f2937; margin: 0 0 8px 0; font-weight: 600; }
+        .subtitle { color: #6b7280; font-size: 0.95rem; margin: 0 0 16px 0; }
         .device-info {
-            background-color: #f9fafb;
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
-            padding: 16px;
-            margin: 20px 0;
-            text-align: left;
+            background-color: #f9fafb; border: 1px solid #e5e7eb;
+            border-radius: 10px; padding: 16px; margin: 20px 0; text-align: left;
         }
-        .device-info p {
-            margin: 6px 0;
-            font-size: 0.95rem;
-            color: #4b5563;
-            word-break: break-word;
-        }
-        .device-info strong {
-            color: #111827;
-            display: inline-block;
-            min-width: 110px;
-        }
+        .device-info p { margin: 6px 0; font-size: 0.95rem; color: #4b5563; word-break: break-word; }
+        .device-info strong { color: #111827; display: inline-block; min-width: 110px; }
         .btn {
-            display: block;
-            width: 100%;
-            padding: 16px;
-            border: none;
-            border-radius: 12px;
-            color: #ffffff;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
+            display: block; width: 100%; padding: 16px; border: none;
+            border-radius: 12px; color: #fff; font-size: 1rem; font-weight: 600;
+            cursor: pointer; text-decoration: none;
             transition: opacity 0.2s, transform 0.1s;
-            box-sizing: border-box;
-            margin-bottom: 12px;
+            box-sizing: border-box; margin-bottom: 12px;
         }
-        .btn:active {
-            transform: scale(0.98);
-            opacity: 0.9;
-        }
-        .btn-ios {
-            background-color: #007aff;
-        }
-        .btn-ios:hover {
-            background-color: #0066d6;
-        }
-        .btn-android {
-            background-color: #3ddc84;
-            color: #0f172a;
-        }
-        .btn-android:hover {
-            background-color: #34c274;
-        }
+        .btn:active { transform: scale(0.98); opacity: 0.9; }
+        .btn-ios { background-color: #007aff; }
+        .btn-ios:hover { background-color: #0066d6; }
+        .btn-android { background-color: #3ddc84; color: #0f172a; }
+        .btn-android:hover { background-color: #34c274; }
         .error-block {
-            color: #dc2626;
-            background-color: #fef2f2;
-            border: 1px solid #fecaca;
-            border-radius: 10px;
-            padding: 16px;
-            margin: 20px 0;
-            font-size: 0.95rem;
+            color: #dc2626; background-color: #fef2f2;
+            border: 1px solid #fecaca; border-radius: 10px;
+            padding: 16px; margin: 20px 0; font-size: 0.95rem;
         }
-        .hint {
-            font-size: 0.85rem;
-            color: #9ca3af;
-            margin-top: 16px;
-            line-height: 1.5;
-        }
-        .btn-group {
-            margin-top: 8px;
-        }
+        .hint { font-size: 0.85rem; color: #9ca3af; margin-top: 16px; line-height: 1.5; }
+        .btn-group { margin-top: 8px; }
     </style>
 </head>
 <body>
@@ -119,21 +54,18 @@
         <h1>Заявка в Service Desk</h1>
         <p class="subtitle">Отправьте заявку в Яндекс.Почту</p>
 
-        <!-- Блок с данными оборудования (появится, если есть параметры) -->
         <div id="device-block" class="device-info" style="display: none;">
             <p><strong>Оборудование:</strong> <span id="out-name">—</span></p>
             <p><strong>S/N:</strong> <span id="out-serial">—</span></p>
             <p><strong>IP:</strong> <span id="out-ip">—</span></p>
         </div>
 
-        <!-- Блок ошибки (если открыли без параметров) -->
         <div id="error-block" class="error-block" style="display: none;">
             ⚠ QR-код не распознан. Пожалуйста, отсканируйте его ещё раз.
         </div>
 
-        <!-- Кнопки выбора платформы -->
         <div id="btn-group" class="btn-group" style="display: none;">
-            <a id="btn-ios" class="btn btn-ios" href="#">
+            <a id="btn-ios" class="btn btn-ios" href="#" target="_blank">
                 📱 Открыть в Яндекс.Почте (iPhone)
             </a>
             <a id="btn-android" class="btn btn-android" href="#">
@@ -141,7 +73,6 @@
             </a>
         </div>
 
-        <!-- Подсказка -->
         <p id="hint-text" class="hint" style="display: none;">
             Выберите кнопку, соответствующую вашему телефону.
             Письмо откроется с уже заполненными данными.
@@ -155,46 +86,57 @@
             const serial = params.get('serial') || '';
             const ip = params.get('ip') || '';
 
-            // Если нет параметра name — показываем ошибку
             if (!name) {
                 document.getElementById('error-block').style.display = 'block';
                 return;
             }
 
-            // Показываем данные оборудования
             document.getElementById('device-block').style.display = 'block';
             document.getElementById('out-name').textContent = name;
             document.getElementById('out-serial').textContent = serial || '—';
             document.getElementById('out-ip').textContent = ip || '—';
 
-            // Формируем письмо
             const to = 'it@auchan.ru';
             const subject = 'Заявка';
-            const body = `Оборудование: ${name}\nS/N: ${serial}\nIP: ${ip}\nВ чем проблема: `;
-            const enc = encodeURIComponent;
+            // Переносы строк — через \r\n, чтобы iOS 18 их не теряла
+            const body = 'Оборудование: ' + name + '\r\n' +
+                         'S/N: ' + serial + '\r\n' +
+                         'IP: ' + ip + '\r\n' +
+                         'В чем проблема: ';
 
-            // Веб-версия Яндекс.Почты — работает везде
-            const webUrl = `https://mail.yandex.ru/compose?to=${enc(to)}&subject=${enc(subject)}&body=${enc(body)}`;
+            // Кодируем КАЖДОЕ значение отдельно, а не весь URL целиком
+            const encTo = encodeURIComponent(to);
+            const encSubject = encodeURIComponent(subject);
+            const encBody = encodeURIComponent(body);
 
-            // Android: пытаемся открыть приложение Яндекс.Почты через intent,
-            // если не установлено — открывается веб-версия (browser_fallback_url)
-            const androidUrl = `intent://compose?to=${enc(to)}&subject=${enc(subject)}&body=${enc(body)}#Intent;scheme=mailto;package=ru.yandex.mail;S.browser_fallback_url=${enc(webUrl)};end`;
+            // Веб-версия Яндекс.Почты — надёжнее для iPhone, включая 14 Pro Max
+            const webComposeUrl =
+                'https://mail.yandex.ru/compose?to=' + encTo +
+                '&subject=' + encSubject +
+                '&body=' + encBody;
+
+            // Android — intent с fallback на веб-версию
+            const androidUrl =
+                'intent://compose?to=' + encTo +
+                '&subject=' + encSubject +
+                '&body=' + encBody +
+                '#Intent;scheme=mailto;package=ru.yandex.mail;' +
+                'S.browser_fallback_url=' + encodeURIComponent(webComposeUrl) + ';end';
 
             const btnIos = document.getElementById('btn-ios');
             const btnAndroid = document.getElementById('btn-android');
-            const btnGroup = document.getElementById('btn-group');
-            const hintText = document.getElementById('hint-text');
 
-            // iPhone — всегда веб-версия (откроется в Safari)
-            btnIos.href = webUrl;
-            btnIos.target = '_blank';
+            // iPhone — принудительный переход через location.href (Safari надёжнее)
+            btnIos.href = webComposeUrl;
+            btnIos.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.location.href = webComposeUrl;
+            });
 
-            // Android — intent с fallback на веб-версию
             btnAndroid.href = androidUrl;
 
-            // Показываем кнопки и подсказку
-            btnGroup.style.display = 'block';
-            hintText.style.display = 'block';
+            document.getElementById('btn-group').style.display = 'block';
+            document.getElementById('hint-text').style.display = 'block';
         })();
     </script>
 </body>
