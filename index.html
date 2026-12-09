@@ -65,7 +65,7 @@
         </div>
 
         <div id="btn-group" class="btn-group" style="display: none;">
-            <a id="btn-ios" class="btn btn-ios" href="#">
+            <a id="btn-ios" class="btn btn-ios" href="#" target="_blank">
                 📱 Открыть в Яндекс.Почте (iPhone)
             </a>
             <a id="btn-android" class="btn btn-android" href="#">
@@ -105,33 +105,32 @@
 
             const enc = encodeURIComponent;
 
-            // 1. Обычная mailto-ссылка — для iPhone.
-            //    Откроет приложение, выбранное как «Почта по умолчанию».
-            //    Если там выбрана Яндекс.Почта — письмо откроется именно в ней.
+            // 1. Собираем обычную mailto-ссылку
             const mailtoLink = 'mailto:' + enc(to) +
                                '?subject=' + enc(subject) +
                                '&body=' + enc(body);
 
-            // 2. Веб-версия Яндекс.Почты — используется как fallback для Android
-            //    и как надёжный вариант, если mailto не сработает.
-            const webComposeUrl = 'https://mail.yandex.ru/compose?mailto=' + enc(mailtoLink);
+            // 2. Упаковываем её в параметр mailto для веб-версии Яндекс.Почты.
+            //    Именно этот формат корректно распаковывает вложенную mailto-ссылку
+            //    и заполняет все поля — включая iPhone 14 Pro Max в Safari.
+            const yandexComposeUrl = 'https://mail.yandex.ru/compose?mailto=' + enc(mailtoLink);
 
             // 3. Android: пытаемся открыть приложение Яндекс.Почты через intent.
-            //    Если приложения нет — открывается веб-версия (browser_fallback_url).
+            //    Если приложение не установлено — открывается веб-версия (browser_fallback_url).
             const androidUrl = 'intent://compose?to=' + enc(to) +
                                '&subject=' + enc(subject) +
                                '&body=' + enc(body) +
                                '#Intent;scheme=mailto;package=ru.yandex.mail;' +
-                               'S.browser_fallback_url=' + enc(webComposeUrl) + ';end';
+                               'S.browser_fallback_url=' + enc(yandexComposeUrl) + ';end';
 
             const btnIos = document.getElementById('btn-ios');
             const btnAndroid = document.getElementById('btn-android');
 
-            // iPhone: mailto — откроет приложение по умолчанию
-            btnIos.href = mailtoLink;
+            // iPhone: принудительный переход через location.href (Safari надёжнее)
+            btnIos.href = yandexComposeUrl;
             btnIos.addEventListener('click', function(e) {
                 e.preventDefault();
-                window.location.href = mailtoLink;
+                window.location.href = yandexComposeUrl;
             });
 
             // Android: intent с fallback на веб-версию
